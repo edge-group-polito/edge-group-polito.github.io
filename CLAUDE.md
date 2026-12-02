@@ -11,10 +11,10 @@ _config.yml            site title, tagline, nav, and the topic map (see below)
 _layouts/default.html  header, nav, footer — every page
 _layouts/post.html     article wrapper (title, date, byline)
 assets/css/style.css   all styling, no framework
-index.html             landing page
+index.html             landing page: hero logo, photos and the research overview (there is no separate Research page)
 projects.html          repo list + the fetch/grouping script
 thesis.html            thesis proposals + thesis students, year accordion
-research.md people.md contact.md articles.md gallery.md posts.md
+people.md contact.md articles.md gallery.md posts.md
 _posts/                one Markdown file per article
 _updates/               one Markdown file per social-style post, read by posts.md
 _data/gallery.yml       photo path (incl. event subfolder) -> event/year, read by gallery.md

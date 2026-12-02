@@ -3,24 +3,54 @@ layout: default
 hide_title: true
 ---
 
-<h1>{{ site.title }}</h1>
-<p class="lede">{{ site.tagline }}</p>
+<div class="hero">
+  <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="EDGE Group" class="hero-logo invert-on-light">
+  <div class="hero-text">
+    <h1 class="visually-hidden">{{ site.title }}</h1>
+    <p class="hero-kicker">Politecnico di Torino · DET · VLSI Lab</p>
+    <p><strong>Energy-efficient embedded systems, RISC-V platforms and hardware security.</strong></p>
+  </div>
+</div>
 
-<h2>Latest articles</h2>
-<ul class="articles">
-  {% for post in site.posts limit: 3 %}
-  <li>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
-    {% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncate: 140 }}</p>{% endif %}
-  </li>
-  {% else %}
-  <li>Nothing published yet.</li>
-  {% endfor %}
-</ul>
-<p><a href="{{ '/articles/' | relative_url }}">All articles →</a></p>
+<div class="photo-strip home">
+  <img src="{{ '/assets/img/group-photo.jpg' | relative_url }}" alt="The EDGE Group">
+  <img src="{{ '/assets/img/group-lab.jpg' | relative_url }}" alt="The EDGE Group in the lab">
+  <img src="{{ '/assets/img/lab-wirebonding.jpg' | relative_url }}" alt="Wire bonding in the lab">
+  <img src="{{ '/assets/img/polheepo-chip.png' | relative_url }}" alt="The POLHEEPO chip die">
+</div>
 
-<h2>Projects</h2>
-<p>Open-source hardware and tools from the
-   <a href="https://github.com/{{ site.github_org }}">EDGE Group organization</a>.</p>
-<p><a href="{{ '/projects/' | relative_url }}">Browse projects by topic →</a></p>
+<h2>What we do</h2>
+<p>The EDGE Group is a research group at the VLSI Lab, Dipartimento di Elettronica e
+Telecomunicazioni (DET), Politecnico di Torino, working on energy-efficient embedded
+systems, RISC-V platforms and hardware security.</p>
+
+<p>The group designs custom RISC-V cores and SoC platforms, hardware accelerators for
+cryptography — including post-quantum schemes — and for AI/edge inference, and the EDA
+flows needed to bring them to silicon and FPGA. Recent projects include CHIMERA and
+HORCRUX (cryptographic accelerators), LEN5 (an out-of-order RISC-V core) and
+Mage-and-Rogue (a CGRA for AI acceleration); the <a href="{{ '/projects/' | relative_url }}">Projects</a>
+page tracks the full, live list.</p>
+
+<p>The group is active at RISC-V Summits and similar venues, and collaborates with other
+academic labs and industry partners.</p>
+
+<h2>RISC-V platforms and cores</h2>
+<p>The group designs custom RISC-V cores and the SoC platforms around them, from the
+in-order pipelines used in teaching to LEN5, an out-of-order superscalar core, and
+X-HEEP, an open-source microcontroller platform used as the base for several chip
+tape-outs including POLHEEPO.</p>
+
+<h2>Hardware security and cryptography</h2>
+<p>Hardware accelerators for cryptography, with a focus on post-quantum schemes (CRYSTALS-Kyber,
+Ascon) and the RISC-V ISA extensions and coprocessors needed to run them efficiently —
+CHIMERA, HORCRUX, LOKI and ATHOS are recent examples. Work also covers side-channel
+analysis and true random number generation.</p>
+<a class="crash-link" href="https://crash-team-edge-group.github.io/">
+  <img src="{{ '/assets/img/crash-mark.png' | relative_url }}" alt="CRASH team" class="invert-on-light">
+  <span><strong>CRASH team</strong> — the cryptographic hardware sub-team of the group. Visit its website →</span>
+</a>
+
+<h2>EDA and design tools</h2>
+<p>Digital design flows to bring the group's cores and accelerators from RTL to FPGA and
+silicon, together with the internal tools needed to support them — testbenches, SBST
+and system-integration flows, and the scripts that automate synthesis and place-and-route.</p>

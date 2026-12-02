@@ -7,8 +7,6 @@ github_org: edge-group-polito
 
 # Nav bar. Add a page -> add a line here.
 nav:
-  - title: Research
-    url: /research/
   - title: Projects
     url: /projects/
   - title: Articles

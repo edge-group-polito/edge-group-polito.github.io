@@ -186,5 +186,38 @@ ul.feed-list { list-style: none; padding: 0; display: flex; flex-direction: colu
 }
 .feed-link:hover { background: var(--line); }
 
+/* Hero: big logo card with a faint dot grid and an accent bar on the left edge */
+.hero {
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle, color-mix(in srgb, var(--fg) 9%, transparent) 1px, transparent 1.5px) 0 0 / 18px 18px, var(--card);
+  border: 1px solid var(--line); border-radius: 16px; padding: 2.5rem 2rem 2.5rem 2.5rem;
+  margin: 0 0 2rem; display: flex; align-items: center; gap: 2.5rem;
+}
+.hero::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent); }
+.hero-logo { height: clamp(110px, 20vw, 190px); width: auto; flex: none; }
+.hero-kicker { font-weight: 700; font-size: .8rem; text-transform: uppercase;
+               letter-spacing: .1em; color: var(--accent); margin: 0 0 .6rem; }
+.hero-text p { color: var(--muted); margin: 0; font-size: 1.1rem; max-width: 52ch; }
+.hero-text p strong { color: var(--fg); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
+                   clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) {
+  .hero { flex-direction: column; align-items: flex-start; padding: 1.5rem 1.25rem 1.5rem 1.6rem; gap: 1.25rem; }
+}
+
+/* Home page photo strip: fills the row instead of fixed squares */
+.photo-strip.home { margin: 0 0 1rem; display: grid; gap: .75rem;
+                    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.photo-strip.home img { width: 100%; height: 190px; }
+
+/* Link to the CRASH team site, with its logo */
+.crash-link { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0;
+              padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 10px;
+              background: var(--card); text-decoration: none; color: var(--fg); }
+.crash-link:hover { border-color: var(--accent); }
+.crash-link img { height: 2.6rem; width: auto; flex: none; }
+.crash-link span { font-size: .92rem; color: var(--muted); }
+.crash-link strong { color: var(--fg); }
+
 footer { border-top: 1px solid var(--line); padding: 1.5rem 1.25rem 3rem;
          color: var(--muted); font-size: .9rem; }
